@@ -1,6 +1,17 @@
-# Food Detection — Food vs. Not Food Classifier
+# Food Detection: Food vs. Not Food Classifier
 
-A machine learning pipeline that trains and runs a lightweight binary image classifier to determine whether a photo contains food or not. The model is exported as a TFLite file for efficient on-device inference.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
+![TFLite](https://img.shields.io/badge/TensorFlow%20Lite-on--device-425066)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+An end-to-end machine learning pipeline that trains a lightweight binary image classifier to decide whether a photo contains food. The model is a fine-tuned **EfficientNet-Lite0** exported to **TensorFlow Lite** for fast, on-device inference.
+
+**Highlights**
+
+- **Complete pipeline**: dataset download → automatic labelling → train/test split → fine-tuning → TFLite export → single-image inference, each as a CLI script.
+- **Automatic labelling**: Open Images classes are sorted into food / not food with an NLTK-derived word list instead of manual labels.
+- **Built for mobile**: EfficientNet-Lite0 at 224 × 224 input keeps the model small and fast enough for phones and edge devices.
 
 ---
 
@@ -20,6 +31,7 @@ A machine learning pipeline that trains and runs a lightweight binary image clas
 - [Dataset Details](#dataset-details)
 - [Model Architecture](#model-architecture)
 - [Test Images](#test-images)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -103,7 +115,7 @@ Key dependencies:
 ## Setup
 
 ```bash
-git clone https://github.com/your-username/food-detection.git
+git clone https://github.com/u-azizbek/food-detection.git
 cd food-detection
 pip install -r requirements.txt
 ```
@@ -324,3 +336,8 @@ Sample images for quick evaluation are in `test_food_not_food_images/`:
 | `tesla_cyber_truck.jpg` | not_food |
 | `tree.jpg` | not_food |
 
+---
+
+## Acknowledgements
+
+This project is based on Daniel Bourke's open-source [food-not-food](https://github.com/mrdbourke/food-not-food) project (MIT License). The pre-trained model in `models/` and the training logs in `notebooks/model_building.ipynb` come from that original work. Datasets: [Food-101](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/) and [Open Images V6](https://storage.googleapis.com/openimages/web/index.html).

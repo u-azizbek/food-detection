@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Downloaded and generated datasets
+data/train/
+data/test/
+data/food/
+data/not_food/
+data/open_images*/
+data/101_food_classes*/

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "food-not-food"
+version = "2.0.0"
+description = "Food / not-food image classifier: Keras training, TFLite export and lightweight inference."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Azizbek Urmonov" }]
+dependencies = ["numpy", "pillow"]
+
+[project.optional-dependencies]
+litert = ["ai-edge-litert"]          # small inference runtime (Linux, Windows, Apple silicon)
+train = ["tensorflow>=2.16"]          # training and also inference
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+food-not-food = "food_not_food.cli:main"
+
+[tool.setuptools]
+packages = ["food_not_food"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: trains a tiny model (needs tensorflow)"]
